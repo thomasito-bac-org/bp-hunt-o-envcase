@@ -1,0 +1,13 @@
+name: case-variant-env-test
+on:
+  push:
+    branches: [attacker-case-branch]
+jobs:
+  access-prod-caps:
+    runs-on: ubuntu-latest
+    environment:
+      name: PROD
+    steps:
+      - run: echo "secret value length is ${#MYSECRET}, first char check done"
+        env:
+          MYSECRET: ${{ secrets.PROD_SECRET }}
